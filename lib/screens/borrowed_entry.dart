@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'route_list_padding.dart';
 import '../data/library_repository.dart';
 import '../models/readable_loan.dart';
 import '../models/return_date.dart';
@@ -108,7 +109,7 @@ class _BorrowedEntryScreenState extends State<BorrowedEntryScreen> {
   Widget build(BuildContext context) => Scaffold(
       appBar:
           AppBar(title: Text(widget.fromSms ? 'Dodaj z SMS' : 'Dodaj ręcznie')),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
+      body: ListView(padding: routeListPadding(context), children: [
         if (widget.fromSms && source == null) ...[
           TextField(
               controller: sms,

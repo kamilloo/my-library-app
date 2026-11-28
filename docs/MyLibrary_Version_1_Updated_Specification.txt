@@ -470,7 +470,7 @@ preferences and native SMS/share MethodChannel. This is not an implemented backe
 cloud sync, Firebase, account system or a claimed MVVM/BLoC/DI framework.
 
 Version evidence (constraints, not invented resolved versions):
-- pubspec.yaml: my_library 1.0.0+8, Dart >=3.4.0 <4.0.0.
+- pubspec.yaml: my_library 1.0.0+17 (Task 29 source baseline), Dart >=3.4.0 <4.0.0.
 - CI pins Flutter 3.47.5; README/release record identifies Dart 3.13.4.
   pubspec.lock requires Dart >=3.13.0 <4.0.0 and Flutter >=3.47.0 and is
   authoritative for resolved packages. The permissive pubspec range alone does
@@ -487,6 +487,10 @@ Version evidence (constraints, not invented resolved versions):
   (app uses AGP built-in Kotlin); Java/Kotlin bytecode 17, CI Temurin JDK 17;
   compileSdk 37.0; min/target/NDK delegated to Flutter. The recorded pinned-toolchain
   build reports min API 24 / target API 36; verify final artifacts again.
+- Android 15/16 use enforced edge-to-edge in the Flutter Activity. Flutter
+  routes keep controls inside system and keyboard insets. See
+  docs/android_edge_to_edge_task29.md for the native matrix, deprecated
+  dependency references and Play follow-up.
 - Native SMS/share uses MainActivity and my_library/offline_loans, not an SMS SDK.
 Evidence: pubspec.yaml, pubspec.lock, android/app/build.gradle.kts,
 android/settings.gradle.kts, android/gradle/wrapper/gradle-wrapper.properties,

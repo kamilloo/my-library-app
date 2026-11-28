@@ -9,6 +9,7 @@ import 'services/tutorial_preferences.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -17,6 +18,7 @@ import 'services/library_backup.dart';
 import 'services/local_reminder_notifications.dart';
 import 'screens/return_reminder_settings.dart';
 import 'screens/return_date_section.dart';
+import 'screens/route_list_padding.dart';
 import 'models/book.dart';
 import 'models/genre.dart';
 import 'screens/genres.dart';
@@ -34,6 +36,11 @@ import 'screens/book_history_section.dart';
 import 'services/cover_picker.dart';
 import 'services/cover_storage.dart';
 import 'package:image_picker/image_picker.dart';
+
+const _lightSurfaceOverlay = SystemUiOverlayStyle(
+  statusBarBrightness: Brightness.light,
+  statusBarIconBrightness: Brightness.dark,
+);
 
 final _libraryTheme = _buildLibraryTheme();
 
@@ -62,6 +69,7 @@ ThemeData _buildLibraryTheme() {
     appBarTheme: AppBarTheme(
       backgroundColor: scheme.surfaceContainerLow,
       foregroundColor: scheme.onSurface,
+      systemOverlayStyle: _lightSurfaceOverlay,
     ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: scheme.primary,
@@ -154,7 +162,9 @@ class MyLibraryApp extends StatelessWidget {
 }
 
 class LibraryShell extends StatefulWidget {
-  const LibraryShell({super.key});
+  const LibraryShell({this.repository, super.key});
+
+  final LibraryRepository? repository;
 
   @override
   State<LibraryShell> createState() => _LibraryShellState();
@@ -162,9 +172,8 @@ class LibraryShell extends StatefulWidget {
 
 class _LibraryShellState extends State<LibraryShell>
     with WidgetsBindingObserver {
-  final repository = LibraryRepository(
-    reminders: kIsWeb ? null : libraryReturnReminders,
-  );
+  late final repository = widget.repository ??
+      LibraryRepository(reminders: kIsWeb ? null : libraryReturnReminders);
 
   Future<void> refreshReminders() async {
     try {
@@ -240,7 +249,16 @@ class _LibraryShellState extends State<LibraryShell>
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    final shortViewport = MediaQuery.sizeOf(context).height < 480;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: Theme.of(context).brightness == Brightness.dark
+          ? const SystemUiOverlayStyle(
+              statusBarBrightness: Brightness.dark,
+              statusBarIconBrightness: Brightness.light,
+            )
+          : _lightSurfaceOverlay,
+      child: Scaffold(
         body: SafeArea(
           child: IndexedStack(
             key: ValueKey(restoredRevision),
@@ -258,13 +276,23 @@ class _LibraryShellState extends State<LibraryShell>
         ),
         floatingActionButton: index == 2
             ? null
-            : FloatingActionButton.large(
-                onPressed: openAdd,
-                tooltip: 'Dodaj książkę',
-                child: const Icon(Icons.add),
-              ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+            : shortViewport
+                ? FloatingActionButton(
+                    onPressed: openAdd,
+                    tooltip: 'Dodaj książkę',
+                    child: const Icon(Icons.add),
+                  )
+                : FloatingActionButton.large(
+                    onPressed: openAdd,
+                    tooltip: 'Dodaj książkę',
+                    child: const Icon(Icons.add),
+                  ),
+        floatingActionButtonLocation: shortViewport
+            ? FloatingActionButtonLocation.endFloat
+            : FloatingActionButtonLocation.centerFloat,
         bottomNavigationBar: NavigationBar(
+          maintainBottomViewPadding: true,
+          height: MediaQuery.textScalerOf(context).scale(80).clamp(80, 128),
           selectedIndex: index,
           onDestinationSelected: (value) {
             FocusScope.of(context).unfocus();
@@ -283,7 +311,9 @@ class _LibraryShellState extends State<LibraryShell>
                 icon: Icon(Icons.move_to_inbox_outlined), label: 'Pożyczone'),
           ],
         ),
-      );
+      ),
+    );
+  }
 }
 
 class LibraryScreen extends StatefulWidget {
@@ -819,7 +849,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
   Widget build(BuildContext context) => Scaffold(
         appBar:
             AppBar(title: Text(editing ? 'Edytuj książkę' : 'Dodaj książkę')),
-        body: ListView(padding: const EdgeInsets.all(20), children: [
+        body: ListView(padding: routeListPadding(context), children: [
           if (!editing) ...[
             FilledButton.icon(
               onPressed: saving || selectingCover || lookingUp || searching
@@ -1013,11 +1043,15 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
     final request = await showModalBottomSheet<_LoanRequest>(
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         builder: (_) => const LendSheet());
     if (request == null || !mounted) return;
     final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
+                scrollable: true,
+                insetPadding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 title: Text(request.permanent
                     ? 'Potwierdź oddanie'
                     : 'Potwierdź wypożyczenie'),
@@ -1158,7 +1192,7 @@ class _BookDetailsScreenState extends State<BookDetailsScreen> {
                 tooltip: 'Edytuj książkę'),
           ],
         ),
-        body: ListView(padding: const EdgeInsets.all(20), children: [
+        body: ListView(padding: routeListPadding(context), children: [
           Center(child: _BookCover(book: book, width: 118, height: 168)),
           const SizedBox(height: 18),
           Text(book.title,
@@ -1291,78 +1325,83 @@ class _LendSheetState extends State<LendSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-          child: Padding(
-        padding: EdgeInsets.fromLTRB(
-            20, 20, 20, MediaQuery.viewInsetsOf(context).bottom + 24),
-        child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Wypożycz książkę',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 18),
-              TextField(
-                  controller: borrower,
-                  autofocus: true,
-                  onChanged: (_) => setState(() {}),
-                  decoration: const InputDecoration(
-                      labelText: 'Imię osoby wypożyczającej')),
-              const SizedBox(height: 12),
-              SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Oddaj na stałe'),
-                  value: permanent,
-                  onChanged: (value) => setState(() => permanent = value)),
-              if (!permanent)
-                ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('Termin zwrotu'),
-                    subtitle: Text(returnDate == null
-                        ? 'Brak terminu zwrotu — wybierz datę lub pozostaw bez terminu'
-                        : _date(returnDate!)),
-                    trailing: const Icon(Icons.calendar_today),
-                    onTap: () async {
-                      final value = await showDatePicker(
-                          context: context,
-                          firstDate: DateTime.now(),
-                          lastDate:
-                              DateTime.now().add(const Duration(days: 3650)));
-                      if (value != null && mounted) {
-                        setState(() {
-                          returnDate = value;
-                          dateReviewed = true;
-                        });
-                      }
-                    }),
-              if (!permanent)
-                CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('Bez terminu zwrotu'),
-                    value: dateReviewed && returnDate == null,
-                    onChanged: (value) => setState(() {
-                          dateReviewed = value ?? false;
-                          returnDate = null;
-                        })),
-              const SizedBox(height: 14),
-              SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                      onPressed: borrower.text.trim().isEmpty ||
-                              (!permanent && !dateReviewed)
-                          ? null
-                          : () => Navigator.pop(
-                              context,
-                              _LoanRequest(
-                                  borrower.text.trim(), returnDate, permanent)),
-                      child: const Padding(
-                          padding: EdgeInsets.all(15),
-                          child: Text('Dalej — sprawdź dane')))),
-            ]),
-      ));
+  Widget build(BuildContext context) => Padding(
+        padding:
+            EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        child: SafeArea(
+          top: false,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+            child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Wypożycz książkę',
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 18),
+                  TextField(
+                      controller: borrower,
+                      autofocus: true,
+                      onChanged: (_) => setState(() {}),
+                      decoration: const InputDecoration(
+                          labelText: 'Imię osoby wypożyczającej')),
+                  const SizedBox(height: 12),
+                  SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Oddaj na stałe'),
+                      value: permanent,
+                      onChanged: (value) => setState(() => permanent = value)),
+                  if (!permanent)
+                    ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Termin zwrotu'),
+                        subtitle: Text(returnDate == null
+                            ? 'Brak terminu zwrotu — wybierz datę lub pozostaw bez terminu'
+                            : _date(returnDate!)),
+                        trailing: const Icon(Icons.calendar_today),
+                        onTap: () async {
+                          final value = await showDatePicker(
+                              context: context,
+                              firstDate: DateTime.now(),
+                              lastDate: DateTime.now()
+                                  .add(const Duration(days: 3650)));
+                          if (value != null && mounted) {
+                            setState(() {
+                              returnDate = value;
+                              dateReviewed = true;
+                            });
+                          }
+                        }),
+                  if (!permanent)
+                    CheckboxListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text('Bez terminu zwrotu'),
+                        value: dateReviewed && returnDate == null,
+                        onChanged: (value) => setState(() {
+                              dateReviewed = value ?? false;
+                              returnDate = null;
+                            })),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                      width: double.infinity,
+                      child: FilledButton(
+                          onPressed: borrower.text.trim().isEmpty ||
+                                  (!permanent && !dateReviewed)
+                              ? null
+                              : () => Navigator.pop(
+                                  context,
+                                  _LoanRequest(borrower.text.trim(), returnDate,
+                                      permanent)),
+                          child: const Padding(
+                              padding: EdgeInsets.all(15),
+                              child: Text('Dalej — sprawdź dane')))),
+                ]),
+          ),
+        ),
+      );
 }
 
 class _LoanRequest {

@@ -98,104 +98,109 @@ class _SearchBooksScreenState extends State<SearchBooksScreen> {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Szukaj w Open Library')),
         body: SafeArea(
-            child: Column(children: [
-          Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(children: [
-                TextField(
-                    controller: title,
-                    onChanged: edited,
-                    decoration: const InputDecoration(labelText: 'Tytuł')),
-                const SizedBox(height: 12),
-                TextField(
-                    controller: author,
-                    onChanged: edited,
-                    decoration: const InputDecoration(labelText: 'Autor')),
-                const SizedBox(height: 12),
-                FilledButton.icon(
-                    onPressed: loading ? null : () => search(),
-                    icon: const Icon(Icons.search),
-                    label: const Text('Szukaj')),
-                if (loading) ...[
-                  const LinearProgressIndicator(),
-                  const Text('Wyszukiwanie…'),
-                ],
-                if (error != null) ...[
-                  Text(error!),
-                  TextButton(
-                      onPressed:
-                          loading ? null : () => search(more: failedMore),
-                      child: const Text('Spróbuj ponownie')),
-                ],
-              ])),
-          TextButton(
+            child: CustomScrollView(slivers: [
+          SliverToBoxAdapter(
+              child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(children: [
+                    TextField(
+                        controller: title,
+                        onChanged: edited,
+                        decoration: const InputDecoration(labelText: 'Tytuł')),
+                    const SizedBox(height: 12),
+                    TextField(
+                        controller: author,
+                        onChanged: edited,
+                        decoration: const InputDecoration(labelText: 'Autor')),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                        onPressed: loading ? null : () => search(),
+                        icon: const Icon(Icons.search),
+                        label: const Text('Szukaj')),
+                    if (loading) ...[
+                      const LinearProgressIndicator(),
+                      const Text('Wyszukiwanie…'),
+                    ],
+                    if (error != null) ...[
+                      Text(error!),
+                      TextButton(
+                          onPressed:
+                              loading ? null : () => search(more: failedMore),
+                          child: const Text('Spróbuj ponownie')),
+                    ],
+                  ]))),
+          SliverToBoxAdapter(
+              child: TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Wpisz dane ręcznie'),
-          ),
-          Expanded(
-              child: results.isEmpty
-                  ? Center(
-                      child: Text(searched && !loading && error == null
-                          ? openLibraryNoMatchMessage
-                          : searched
-                              ? ''
-                              : 'Wpisz tytuł lub autora i wybierz „Szukaj”.'))
-                  : ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-                      itemCount: results.length + 1,
-                      itemBuilder: (context, index) {
-                        if (index == results.length) {
-                          return hasMore
-                              ? TextButton(
-                                  onPressed:
-                                      loading ? null : () => search(more: true),
-                                  child: const Text('Pokaż więcej'),
-                                )
-                              : const Padding(
-                                  padding: EdgeInsets.all(12),
-                                  child: Text(
-                                      'Koniec wyników (maksymalnie 5 stron).'));
-                        }
-                        final book = results[index];
-                        return Card(
-                            child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Row(
+          )),
+          if (results.isEmpty)
+            SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                    child: Text(searched && !loading && error == null
+                        ? openLibraryNoMatchMessage
+                        : searched
+                            ? ''
+                            : 'Wpisz tytuł lub autora i wybierz „Szukaj”.')))
+          else
+            SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                sliver: SliverList.builder(
+                  itemCount: results.length + 1,
+                  itemBuilder: (context, index) {
+                    if (index == results.length) {
+                      return hasMore
+                          ? TextButton(
+                              onPressed:
+                                  loading ? null : () => search(more: true),
+                              child: const Text('Pokaż więcej'),
+                            )
+                          : const Padding(
+                              padding: EdgeInsets.all(12),
+                              child: Text(
+                                  'Koniec wyników (maksymalnie 5 stron).'));
+                    }
+                    final book = results[index];
+                    return Card(
+                        child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                                width: 50,
+                                height: 72,
+                                child: book.coverUrl == null
+                                    ? const Icon(Icons.menu_book)
+                                    : Image.network(book.coverUrl!,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            const Icon(Icons.menu_book))),
+                            const SizedBox(width: 12),
+                            Expanded(
+                                child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                SizedBox(
-                                    width: 50,
-                                    height: 72,
-                                    child: book.coverUrl == null
-                                        ? const Icon(Icons.menu_book)
-                                        : Image.network(book.coverUrl!,
-                                            fit: BoxFit.cover,
-                                            errorBuilder: (_, __, ___) =>
-                                                const Icon(Icons.menu_book))),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                    child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(book.title,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium),
-                                    Text(book.author.isEmpty
-                                        ? 'Nieznany autor'
-                                        : book.author),
-                                    if (book.year != null)
-                                      Text('Rok wydania: ${book.year}'),
-                                    TextButton(
-                                        onPressed: () =>
-                                            Navigator.pop(context, book),
-                                        child: const Text('Wybierz książkę')),
-                                  ],
-                                )),
-                              ]),
-                        ));
-                      },
-                    )),
+                                Text(book.title,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium),
+                                Text(book.author.isEmpty
+                                    ? 'Nieznany autor'
+                                    : book.author),
+                                if (book.year != null)
+                                  Text('Rok wydania: ${book.year}'),
+                                TextButton(
+                                    onPressed: () =>
+                                        Navigator.pop(context, book),
+                                    child: const Text('Wybierz książkę')),
+                              ],
+                            )),
+                          ]),
+                    ));
+                  },
+                )),
         ])),
       );
 }
