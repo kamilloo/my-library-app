@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'route_list_padding.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -56,7 +57,7 @@ class _LoanQrScreenState extends State<LoanQrScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Kod wypożyczenia')),
-        body: ListView(padding: const EdgeInsets.all(20), children: [
+        body: ListView(padding: routeListPadding(context), children: [
           Text(loan.title, style: Theme.of(context).textTheme.headlineSmall),
           Text(loan.author),
           if (widget.borrower != null) Text('Wypożyczono: ${widget.borrower}'),
@@ -73,7 +74,13 @@ class _LoanQrScreenState extends State<LoanQrScreen> {
           const SizedBox(height: 16),
           Center(
               child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 360),
+            constraints: BoxConstraints(
+              maxWidth: (MediaQuery.sizeOf(context).height -
+                      MediaQuery.paddingOf(context).vertical -
+                      kToolbarHeight -
+                      40)
+                  .clamp(96.0, 360.0),
+            ),
             child: Semantics(
                 label: 'Kod QR wypożyczenia',
                 image: true,
@@ -352,58 +359,62 @@ class _LoanScannerScreenState extends State<LoanScannerScreen>
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Skanuj kod QR')),
-        body: Column(children: [
-          Expanded(
-              child: MobileScanner(
-                  controller: controller,
-                  useAppLifecycleState: false,
-                  errorBuilder: (context, error) => const Center(
-                      child: SingleChildScrollView(
-                          padding: EdgeInsets.all(16),
-                          child: Text(
-                              'Brak dostępu do aparatu. Wróć do „Pożyczone”, aby ponowić skanowanie, dodać książkę z SMS lub wpisać ją ręcznie.'))),
-                  onDetect: (capture) {
-                    if (handled) return;
-                    for (final barcode in capture.barcodes) {
-                      final raw = barcode.rawValue;
-                      if (raw == null) continue;
-                      try {
-                        LoanTransfer.decode(raw);
-                        handled = true;
-                        Navigator.pop(context, raw);
-                        return;
-                      } on FormatException {
-                        handled = true;
-                        unawaited(changeCameraState(false));
-                        showDialog<void>(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                                  title: const Text(
-                                      'Nieprawidłowy kod wypożyczenia'),
-                                  actions: [
-                                    TextButton(
-                                        onPressed: () => Navigator.pop(context),
-                                        child: const Text('Skanuj inny kod'))
-                                  ],
-                                )).whenComplete(() {
-                          if (mounted) {
-                            handled = false;
-                            if (WidgetsBinding.instance.lifecycleState ==
-                                AppLifecycleState.resumed) {
-                              unawaited(changeCameraState(true));
+        body: SafeArea(
+          top: false,
+          child: Column(children: [
+            Expanded(
+                child: MobileScanner(
+                    controller: controller,
+                    useAppLifecycleState: false,
+                    errorBuilder: (context, error) => const Center(
+                        child: SingleChildScrollView(
+                            padding: EdgeInsets.all(16),
+                            child: Text(
+                                'Brak dostępu do aparatu. Wróć do „Pożyczone”, aby ponowić skanowanie, dodać książkę z SMS lub wpisać ją ręcznie.'))),
+                    onDetect: (capture) {
+                      if (handled) return;
+                      for (final barcode in capture.barcodes) {
+                        final raw = barcode.rawValue;
+                        if (raw == null) continue;
+                        try {
+                          LoanTransfer.decode(raw);
+                          handled = true;
+                          Navigator.pop(context, raw);
+                          return;
+                        } on FormatException {
+                          handled = true;
+                          unawaited(changeCameraState(false));
+                          showDialog<void>(
+                              context: context,
+                              builder: (context) => AlertDialog(
+                                    title: const Text(
+                                        'Nieprawidłowy kod wypożyczenia'),
+                                    actions: [
+                                      TextButton(
+                                          onPressed: () =>
+                                              Navigator.pop(context),
+                                          child: const Text('Skanuj inny kod'))
+                                    ],
+                                  )).whenComplete(() {
+                            if (mounted) {
+                              handled = false;
+                              if (WidgetsBinding.instance.lifecycleState ==
+                                  AppLifecycleState.resumed) {
+                                unawaited(changeCameraState(true));
+                              }
                             }
-                          }
-                        });
-                        return;
+                          });
+                          return;
+                        }
                       }
-                    }
-                  })),
-          const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('Umieść kod QR wypożyczenia w aparacie')),
-          TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Wróć do Pożyczonych')),
-        ]),
+                    })),
+            const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text('Umieść kod QR wypożyczenia w aparacie')),
+            TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Wróć do Pożyczonych')),
+          ]),
+        ),
       );
 }

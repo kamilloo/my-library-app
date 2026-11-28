@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'route_list_padding.dart';
 import 'package:flutter/services.dart';
 
 import '../data/library_repository.dart';
@@ -49,7 +50,7 @@ class _SmsMessageScreenState extends State<SmsMessageScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
       appBar: AppBar(title: const Text('Przygotowana wiadomość')),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
+      body: ListView(padding: routeListPadding(context), children: [
         SelectableText(widget.text),
         OutlinedButton(
             onPressed: busy
@@ -193,7 +194,7 @@ class _LoanMessagingScreenState extends State<LoanMessagingScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
       appBar: AppBar(title: const Text('Wiadomości o wypożyczeniu')),
-      body: ListView(padding: const EdgeInsets.all(20), children: [
+      body: ListView(padding: routeListPadding(context), children: [
         Text(loan.title, style: Theme.of(context).textTheme.headlineSmall),
         Text(loan.author),
         Text('Właściciel: ${loan.owner ?? 'Nie podano'}'),

@@ -7,6 +7,13 @@ result; it is not a new/current suite run. Later PR test snapshots are recorded 
 the canonical specification. Unexecuted upgrade cases below now target v6.
 All physical tutorial/QR/SMS/reminder/upgrade checks remain pending until recorded.
 
+## Android edge-to-edge (Task 29)
+
+Use the [Task 29 native matrix](android_edge_to_edge_task29.md#native-qa-matrix)
+for API 34–36. Record both navigation modes. On API 35/36 repeat with rotation,
+cutouts, large fonts and the keyboard visible. Include native crop and system-bar
+contrast in the evidence. This checklist supplements the widget tests.
+
 ## Task 32 manual backup and recovery
 
 Run on a clean disposable Android installation. Record the model/API, commit,

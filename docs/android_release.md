@@ -63,7 +63,7 @@ signed APK/AAB, installed upgrade path and device QA have been verified.
 | Display name | Moja Biblioteka |
 | Application ID / namespace | com.kamilloo.mylibrary |
 | Launcher | .MainActivity, exported for launcher only |
-| Version name/code | 1.0.0 / 8 from pubspec.yaml |
+| Version name/code | 1.0.0 / 17 from pubspec.yaml (Task 29 source baseline) |
 | Minimum Android | API 24 — Android 7.0 |
 | Target Android | API 36 — Android 16 (Flutter 3.47.5 default) |
 | Compile SDK | 37.0, minorApiLevel = 0 |
@@ -88,9 +88,11 @@ SDK Java tools, set JAVA_HOME to a compatible JDK (17 recommended).
 No maximum SDK is imposed. API 24+ is the configured installation range, not a
 claim that every Android version/device has been physically tested. No application
 ID, version code, database name or schema change was necessary for this task.
-Before publishing, select a version code greater than every previously uploaded
-build; for example `--build-name=1.0.0 --build-number=<next-unused-code>`.
-Do not assume code 8 is unused in a console this task has not accessed.
+Before publishing, select a version code above the reported production code 18
+and above every previously uploaded build across relevant tracks. Build with
+`--build-name=1.0.0 --build-number=<next-unused-code>`. Code 19 is a candidate
+only after checking the tracks. See [Task 29](android_edge_to_edge_task29.md) for
+edge-to-edge QA, matching R8 mapping retention and post-upload Play checks.
 
 Launcher resources retain the existing bookshelf artwork. Android-only icon
 generation is reproducible with:
