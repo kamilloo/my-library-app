@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'route_list_padding.dart';
 import '../data/library_repository.dart';
 import '../models/genre.dart';
 
@@ -226,7 +227,7 @@ class _ManageGenresScreenState extends State<ManageGenresScreen> {
               if (!snapshot.hasData) {
                 return const Center(child: CircularProgressIndicator());
               }
-              return ListView(padding: const EdgeInsets.all(20), children: [
+              return ListView(padding: routeListPadding(context), children: [
                 FilledButton(
                     onPressed: () async {
                       await editGenre(context, widget.repository);
