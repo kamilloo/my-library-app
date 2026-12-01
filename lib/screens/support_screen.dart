@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../services/support_browser.dart';
 import 'supporter_badge.dart';
 
-const supportScreenTitle = 'Wesprzyj Moją Bibliotekę';
+const supportScreenTitle = 'Wesprzyj ZmojejBiblioteki';
 
 class SupportScreen extends StatefulWidget {
   const SupportScreen({super.key, this.loadAction = loadSupportAction});
@@ -42,9 +42,9 @@ class _SupportScreenState extends State<SupportScreen> {
                   ],
                   Expanded(
                     child: Text(
-                      'Wesprzyj rozwój Mojej Biblioteki',
+                      'Wesprzyj rozwój ZmojejBiblioteki',
                       semanticsLabel: !isAndroid
-                          ? '☕ Wesprzyj rozwój Mojej Biblioteki'
+                          ? '☕ Wesprzyj rozwój ZmojejBiblioteki'
                           : null,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
@@ -61,7 +61,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 const Text('Symulacja zakupu — tylko do testów'),
               ] else
                 const Text(
-                  'Wesprzyj rozwój Mojej Biblioteki, kupując jednorazową odznakę Przyjaciel Biblioteki.\n\n'
+                  'Wesprzyj rozwój ZmojejBiblioteki, kupując jednorazową odznakę Przyjaciel Biblioteki.\n\n'
                   'Zakup jest dobrowolny. Wszystkie funkcje aplikacji pozostają bezpłatne.',
                 ),
               const SizedBox(height: 16),
@@ -105,7 +105,7 @@ class _SupportScreenState extends State<SupportScreen> {
                     'Zakup odznaki jest niedostępny w tej wersji aplikacji.'),
             ] else ...[
               const Text(
-                'Moja Biblioteka jest darmową aplikacją do katalogowania książek i zarządzania wypożyczeniami.\n\n'
+                'ZmojejBiblioteki to darmowa aplikacja do katalogowania książek i zarządzania wypożyczeniami.\n\n'
                 'Jeśli aplikacja jest dla Ciebie przydatna, możesz dobrowolnie wesprzeć jej dalszy rozwój.\n\n'
                 'Wsparcie jest całkowicie opcjonalne i nie wiąże się z żadnymi dodatkowymi korzyściami. Wszystkie funkcje aplikacji pozostają bezpłatne.',
               ),

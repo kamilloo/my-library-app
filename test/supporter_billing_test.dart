@@ -257,7 +257,7 @@ void main() {
       matching: find.byType(Image),
     );
     final thanks =
-        find.text('Dziękuję za wsparcie rozwoju Mojej Biblioteki! ❤️');
+        find.text('Dziękuję za wsparcie rozwoju ZmojejBiblioteki! ❤️');
     final status = find.text('Symulacja zakupu — tylko do testów');
     final unavailable =
         find.text('Zakup odznaki jest niedostępny w tej wersji aplikacji.');
@@ -663,7 +663,7 @@ void main() {
     expect(find.byType(SwitchListTile), findsNothing);
     expect(find.text('Tryb deweloperski'), findsNothing);
     final button = buyButton('Kup odznakę — 2,49 €');
-    const thanks = 'Dziękuję za wsparcie rozwoju Mojej Biblioteki! ❤️';
+    const thanks = 'Dziękuję za wsparcie rozwoju ZmojejBiblioteki! ❤️';
     expect(find.text(thanks), findsNothing);
     await tester.tap(button);
     await tester.pumpAndSettle();

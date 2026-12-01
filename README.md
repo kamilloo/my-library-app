@@ -1,4 +1,8 @@
-# My Library
+# ZmojejBiblioteki
+
+Z mojej biblioteki — książki, które masz, i te, które pożyczasz.
+
+[Rebranding and release checklist](docs/rebranding_task30.md).
 
 Current Android V1 scope, feature statuses, schema and release gates:
 [canonical specification](docs/MyLibrary_Version_1_Updated_Specification.txt).
@@ -6,7 +10,7 @@ See the [historical comparison](docs/specification_gap_analysis.md) for reconcil
 
 ## Safari na iPhonie
 
-Moja Biblioteka w przeglądarce jest przeznaczona dla Safari na iPhonie.
+ZmojejBiblioteki w przeglądarce jest przeznaczona dla Safari na iPhonie.
 Na Androidzie zalecamy aplikację natywną.
 [Budowanie, publikacja HTTPS i weryfikacja zadania 33](docs/task33_iphone_safari.md).
 
@@ -14,7 +18,7 @@ Na Androidzie zalecamy aplikację natywną.
 
 ## Dobrowolne wsparcie
 
-W aplikacji otwórz **Pomoc → Wesprzyj Moją Bibliotekę**. Safari na iPhonie
+W aplikacji otwórz **Pomoc → Wesprzyj ZmojejBiblioteki**. Safari na iPhonie
 oferuje dobrowolną wpłatę przez BuyCoffee.to bez nagród. Android ma osobną integrację Google Play
 dla jednorazowego zakupu kosmetycznej odznaki **Przyjaciel Biblioteki**.
 Po potwierdzeniu własności odznaka pojawia się po lewej stronie tytułu **Pomoc**.

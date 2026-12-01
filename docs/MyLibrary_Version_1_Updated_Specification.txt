@@ -1,10 +1,10 @@
-MOJA BIBLIOTEKA / MY LIBRARY
+ZmojejBiblioteki
 CANONICAL ANDROID V1 SPECIFICATION
 
 TASKS 34 AND 36: VOLUNTARY SUPPORT
 
 All library features, capacity, backups and restores are free. The app has no
-advertising or subscriptions. Help > Wesprzyj Moją Bibliotekę opens the support
+advertising or subscriptions. Help > Wesprzyj ZmojejBiblioteki opens the support
 screen.
 Safari and its entry page offer optional BuyCoffee contributions without rewards
 or tracking. Android has an independent cosmetic badge, Przyjaciel Biblioteki,
@@ -52,7 +52,8 @@ always be recorded separately, with commit and environment.
 2. PRODUCT AND PLATFORM SCOPE
 
 Status: IMPLEMENTED — Polish personal collection and lending tracker.
-Product name: Moja Biblioteka / My Library. The interface is Polish, with a
+Product name: ZmojejBiblioteki. The former public name was Moja Biblioteka.
+Brand conventions and release checklist: docs/rebranding_task30.md. The interface is Polish, with a
 fixed pl locale and Material localization delegates. Provider metadata may
 contain foreign-language text or fallback labels.
 Supported release target: Android. Flutter, Material 3, SQLite, local-first.
@@ -367,7 +368,8 @@ If the camera is unavailable, return to Pożyczone to retry scanning, import a
 readable SMS, or enter the loan manually. SMS/manual entries are local and require no owner account, application, QR, SMS permission or internet access.
 All sources open the same details UI and support local deletion outside books.
 
-SMS has the exact header "Moja Biblioteka — informacja o wypożyczeniu" and Polish
+New SMS uses "ZmojejBiblioteki — informacja o wypożyczeniu". Import also
+accepts "Moja Biblioteka — informacja o wypożyczeniu". Both use Polish
 Książka, Autor, Właściciel fields (required); Data wypożyczenia, Termin zwrotu
 and ISBN are optional. Borrowing defaults to today. Due date may remain unset.
 The parser is bounded to 3000 characters, accepts LF/CRLF and Polish Unicode,
@@ -437,7 +439,7 @@ Purpose/workflow: Android TutorialGate precedes LibraryShell on missing/false
 tutorial_completed_v1. Horizontal PageView, Polish explanations, bundled icons,
 counter/indicators and Back/Next navigation. Finish appears only on final page.
 Sequence:
-1. Witaj w Mojej Bibliotece!
+1. Witaj w ZmojejBiblioteki!
 2. Dodawaj książki
 3. Zarządzaj wypożyczeniami
 4. Pokazuj kod QR
@@ -686,7 +688,7 @@ be completed and validated or have an explicit recorded scope decision before
 calling V1 complete; none are marked complete by this documentation task.
 
 14.1 Identity and build acceptance
-- Verify com.kamilloo.mylibrary, Moja Biblioteka launcher name and existing bookshelf
+- Verify com.kamilloo.mylibrary, ZmojejBiblioteki launcher name and existing bookshelf
   icon/adaptive masks on devices. Source version is 1.0.0+8; select an unused
   increasing Play version code for actual submission.
 - Run committed CI quality checks and debug APK build; validate a correctly signed

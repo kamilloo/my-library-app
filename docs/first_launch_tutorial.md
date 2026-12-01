@@ -19,7 +19,7 @@ unchanged library with Android Back. No preference is read or written by these r
 
 ## Seven-slide sequence
 
-1. Witaj w Mojej Bibliotece! — optional owner name
+1. Witaj w ZmojejBiblioteki! — optional owner name
 2. Dodawaj książki
 3. Zarządzaj wypożyczeniami
 4. Pokazuj kod QR

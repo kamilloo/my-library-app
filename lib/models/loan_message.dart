@@ -154,11 +154,11 @@ String invitationMessage(LoanTransfer loan) => readableInvitation(loan);
 String extensionMessage(LoanMessage message, String title,
         {String owner = 'Nie podano'}) =>
     withInstallationLink(message.type == 'extension_request'
-        ? 'Moja Biblioteka — prośba o przedłużenie\n\nKsiążka: $title\nWłaściciel: $owner\n'
+        ? 'ZmojejBiblioteki — prośba o przedłużenie\n\nKsiążka: $title\nWłaściciel: $owner\n'
             'Obecny termin zwrotu: ${returnDateHistoryValue(message.previousDate)}\n'
             'Proponowany termin zwrotu: ${formatReturnDate(message.newDate)}'
         : message.type == 'extension_approved'
-            ? 'Moja Biblioteka — zatwierdzenie przedłużenia\n\nKsiążka: $title\n'
+            ? 'ZmojejBiblioteki — zatwierdzenie przedłużenia\n\nKsiążka: $title\n'
                 'Nowy termin zwrotu: ${formatReturnDate(message.newDate)}'
-            : 'Moja Biblioteka — odmowa przedłużenia\n\nKsiążka: $title\n'
+            : 'ZmojejBiblioteki — odmowa przedłużenia\n\nKsiążka: $title\n'
                 'Termin zwrotu pozostaje bez zmian: ${returnDateHistoryValue(message.previousDate)}');

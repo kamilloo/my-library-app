@@ -270,12 +270,22 @@ class LibraryRepository {
         final loan = input.validated();
         final source =
             smsSource == null ? null : ReadableLoan.canonicalSms(smsSource);
-        if (source != null) ReadableLoan.parse(source, today: _now());
+        String? alternateSource;
+        if (source != null) {
+          ReadableLoan.parse(source, today: _now());
+          final newline = source.indexOf('\n');
+          final alternateHeader = source.startsWith(ReadableLoan.header)
+              ? ReadableLoan.legacyHeader
+              : ReadableLoan.header;
+          alternateSource = '$alternateHeader${source.substring(newline)}';
+        }
         final db = await _database.database;
         return db.transaction((txn) async {
           if (source != null &&
               (await txn.query('local_borrowed_entries',
-                      where: 'sms_source = ?', whereArgs: [source]))
+                      where: 'sms_source IN (?, ?)',
+                      whereArgs: [source, alternateSource],
+                      limit: 1))
                   .isNotEmpty) {
             throw const FormatException('Ta wiadomość SMS została już dodana.');
           }
