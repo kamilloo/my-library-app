@@ -30,7 +30,7 @@ const loanHelpSections = <TutorialSlide>[
     'SMS może wiązać się z opłatami operatora. Długie wiadomości i polskie znaki mogą powodować podział na wiele SMS-ów i dodatkowe opłaty.\n\n'
         'Wybierz „Udostępnij wiadomość”, aby otworzyć systemową listę aplikacji, lub „Kopiuj wiadomość”, aby wkleić tekst w wybranej aplikacji. Wysyłasz wiadomość samodzielnie.\n\n'
         'Treść SMS może być widoczna dla operatora lub innych usług. SMS nie zapewnia szyfrowania od końca do końca ani niezależnego potwierdzenia tożsamości nadawcy.\n\n'
-        'Moja Biblioteka nie odczytuje SMS-ów automatycznie i nie synchronizuje urządzeń. Ważne zmiany potwierdzajcie bezpośrednio ze sobą.',
+        'ZmojejBiblioteki nie odczytuje SMS-ów automatycznie i nie synchronizuje urządzeń. Ważne zmiany potwierdzajcie bezpośrednio ze sobą.',
     Icons.sms_outlined,
   ),
   TutorialSlide(
@@ -49,7 +49,7 @@ const backupHelp = <({String? heading, String text})>[
   (
     heading: null,
     text:
-        'Moja Biblioteka przechowuje Twoje książki i informacje o wypożyczeniach lokalnie na urządzeniu. Dane nie są automatycznie synchronizowane ani zapisywane w chmurze.',
+        'ZmojejBiblioteki przechowuje Twoje książki i informacje o wypożyczeniach lokalnie na urządzeniu. Dane nie są automatycznie synchronizowane ani zapisywane w chmurze.',
   ),
   (
     heading: 'Jak utworzyć kopię zapasową?',
@@ -61,7 +61,7 @@ const backupHelp = <({String? heading, String text})>[
   ),
   (
     heading: 'Jak przywrócić dane?',
-    text: '1. Zainstaluj i uruchom aplikację Moja Biblioteka.\n'
+    text: '1. Zainstaluj i uruchom aplikację ZmojejBiblioteki.\n'
         '2. Otwórz ekran „Kopia zapasowa”.\n'
         '3. Wybierz „Przywróć kopię zapasową”.\n'
         '4. Wskaż wcześniej zapisany plik kopii zapasowej.\n'
@@ -216,7 +216,7 @@ class TutorialSlide {
 // Append future features here only after their implementation has merged.
 const tutorialSlides = [
   TutorialSlide(
-      'Witaj w Mojej Bibliotece!',
+      'Witaj w ZmojejBiblioteki!',
       'Twoje książki zawsze pod ręką. Zarządzaj swoją kolekcją i wypożyczeniami w jednym miejscu.',
       Icons.menu_book_rounded),
   TutorialSlide(

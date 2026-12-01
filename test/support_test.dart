@@ -48,10 +48,10 @@ void main() {
     await tester.tap(supportButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('Wesprzyj rozwój Mojej Biblioteki'), findsOneWidget);
+    expect(find.text('Wesprzyj rozwój ZmojejBiblioteki'), findsOneWidget);
     expect(
       find.text(
-        'Moja Biblioteka jest darmową aplikacją do katalogowania książek i zarządzania wypożyczeniami.\n\n'
+        'ZmojejBiblioteki to darmowa aplikacja do katalogowania książek i zarządzania wypożyczeniami.\n\n'
         'Jeśli aplikacja jest dla Ciebie przydatna, możesz dobrowolnie wesprzeć jej dalszy rozwój.\n\n'
         'Wsparcie jest całkowicie opcjonalne i nie wiąże się z żadnymi dodatkowymi korzyściami. Wszystkie funkcje aplikacji pozostają bezpłatne.',
       ),
@@ -78,7 +78,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(supportScreenTitle), findsOneWidget);
-    expect(find.text('Wesprzyj rozwój Mojej Biblioteki'), findsOneWidget);
+    expect(find.text('Wesprzyj rozwój ZmojejBiblioteki'), findsOneWidget);
     final image = tester.widget<Image>(find.descendant(
       of: find.byType(SupporterBadgeImage),
       matching: find.byType(Image),

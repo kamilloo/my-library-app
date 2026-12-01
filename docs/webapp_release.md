@@ -1,6 +1,6 @@
-# Moja Biblioteka web release
+# ZmojejBiblioteki web release
 
-Production runs at https://mojabiblioteka.app/app/. Follow the laptop and VPS steps in order, using Bash. Keep the laptop shell open so the release variables remain available. Coordinate one release operator at a time and complete device QA on an existing approved HTTPS staging origin before production activation.
+This runbook records the previously documented deployment at `https://mojabiblioteka.app/app/`. Verify ownership, routing, HTTPS and the live release before using it. Task 30 did not verify or deploy the domain. Follow the laptop and VPS steps in order, using Bash. Keep the laptop shell open so the release variables remain available. Coordinate one release operator at a time and complete device QA on an existing approved HTTPS staging origin before production activation.
 
 ## Quick release checklist
 
@@ -18,7 +18,7 @@ Production runs at https://mojabiblioteka.app/app/. Follow the laptop and VPS st
 | [kamilpietka.github.io](https://github.com/kamilloo/kamilpietka.github.io) | Marketing and legal source in `mojabiblioteka/`. The packager assembles a complete document root. The independent portfolio builds into `public/`. |
 | [kamilpietka-devops](https://github.com/kamilloo/kamilpietka-devops) | VPS Compose and Caddy configuration. The production Compose project is operated from `/opt/kamilpietka-devops`. |
 
-Existing Cloudflare DNS and HTTPS deliver traffic through Caddy. The three Moja Biblioteka hostnames share the Caddy file server at `/srv/mojabiblioteka`, backed by the read-only bind mount from `/opt/portfolio/mojabiblioteka`. The portfolio has a separate mount from `/opt/portfolio/site`. Use the checked-in Compose mount and confirm the running mount before activation. The relative paths in the older infrastructure deployment examples differ from the current Compose file. Normal web releases require no DNS, Cloudflare, Caddyfile or database migration changes. [Task 35 hosting notes](https://github.com/kamilloo/kamilpietka.github.io/blob/main/docs/task35-mojabiblioteka.md) · [Compose](https://github.com/kamilloo/kamilpietka-devops/blob/main/compose.yml) · [Caddyfile](https://github.com/kamilloo/kamilpietka-devops/blob/main/Caddyfile)
+The previous deployment records describe Cloudflare DNS and HTTPS routing through Caddy. In that configuration, all three hostnames share the Caddy file server at `/srv/mojabiblioteka`, backed by the read-only bind mount from `/opt/portfolio/mojabiblioteka`. The portfolio has a separate mount from `/opt/portfolio/site`. Use the checked-in Compose mount and confirm the running mount before activation. The relative paths in the older infrastructure deployment examples differ from the current Compose file. Normal web releases require no DNS, Cloudflare, Caddyfile or database migration changes. [Task 35 hosting notes](https://github.com/kamilloo/kamilpietka.github.io/blob/main/docs/task35-mojabiblioteka.md) · [Compose](https://github.com/kamilloo/kamilpietka-devops/blob/main/compose.yml) · [Caddyfile](https://github.com/kamilloo/kamilpietka-devops/blob/main/Caddyfile)
 
 The worker serves local app assets within `/app/`. SQLite runs in WASM with a browser worker and stores library data in IndexedDB. Keep the original HTTPS origin and browser profile when testing an upgrade. Aliases, staging, private browsing and other profiles can have separate storage. Export a `.mlbak` before moving a library to a different origin.
 

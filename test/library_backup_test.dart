@@ -145,7 +145,8 @@ void main() {
     final exported = await exporter.workspace();
     messenger.setMockMethodCallHandler(channel, (call) async {
       expect(call.method, 'export');
-      expect(call.arguments['name'], endsWith('.mlbak'));
+      expect(call.arguments['name'],
+          allOf(startsWith('ZmojejBiblioteki-backup-'), endsWith('.mlbak')));
       expect(call.arguments['schema'], LibraryDatabase.schemaVersion);
       final files = await Directory('${exported.path}/export/database')
           .list()
@@ -207,7 +208,11 @@ void main() {
     );
     await sourceRepo.saveLocalBorrowed(local, origin: 'manual');
     await sourceRepo.saveLocalBorrowed(local,
-        origin: 'sms', smsSource: readableInvitation(invitation));
+        origin: 'sms',
+        smsSource: readableInvitation(invitation).replaceFirst(
+          ReadableLoan.header,
+          'Moja Biblioteka — informacja o wypożyczeniu',
+        ));
     return book;
   }
 
@@ -243,6 +248,7 @@ void main() {
       final file = await targetRepo.coverStorage.resolve(restored.coverUrl!);
       expect(await file.readAsBytes(), [1, 3, 5, 7]);
       final db = await target.database;
+      expect(await db.getVersion(), 8);
       expect(await db.rawQuery('PRAGMA foreign_key_check'), isEmpty);
       expect(await db.rawQuery('PRAGMA integrity_check'), [
         {'integrity_check': 'ok'}

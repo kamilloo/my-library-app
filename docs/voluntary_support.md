@@ -1,6 +1,6 @@
-# Dobrowolne wsparcie Mojej Biblioteki
+# Dobrowolne wsparcie ZmojejBiblioteki
 
-Moja Biblioteka pozostaje bezpłatna. Katalogowanie i wypożyczenia, biblioteki
+ZmojejBiblioteki pozostaje bezpłatna. Katalogowanie i wypożyczenia, biblioteki
 dowolnej wielkości oraz kopie zapasowe i przywracanie są dostępne bez wpłat.
 Aplikacja nie oferuje abonamentów, reklam ani płatnych funkcji biblioteki.
 Wpłata przez BuyCoffee.to nie daje żadnej nagrody. Kosmetyczna odznaka na
@@ -8,19 +8,19 @@ Androidzie ma osobną ścieżkę zakupu w Google Play.
 
 ## Gdzie znajduje się wsparcie
 
-- **Safari na iPhonie:** w aplikacji otwórz **Pomoc → Wesprzyj Moją Bibliotekę**. Ekran jest
+- **Safari na iPhonie:** w aplikacji otwórz **Pomoc → Wesprzyj ZmojejBiblioteki**. Ekran jest
   dostępny offline po przygotowaniu zasobów aplikacji. Przycisk **☕ Wesprzyj
   projekt** otwiera zewnętrzną kartę po dotknięciu. Witryna płatności wymaga sieci.
 - **Strona wejściowa w tym repozytorium:** sekcja wsparcia jest pod przyciskami
   otwarcia aplikacji i instalacji. Link ma atrybuty `target="_blank"` i
   `rel="noopener noreferrer"`.
-- **Oficjalna strona [mojabiblioteka.app](https://mojabiblioteka.app):** serwuje
-  osobną stronę marketingową. Jej źródło nie jest częścią tego repozytorium.
+- **Domena `mojabiblioteka.app`:** wcześniejsza dokumentacja wskazuje ją jako
+  adres osobnej strony marketingowej. Stan domeny wymaga potwierdzenia. Jej źródło nie jest częścią tego repozytorium.
   Fragment do wstawienia przed końcem istniejącej stopki znajduje się poniżej.
   Przed publikacją należy potwierdzić źródło i hosting oraz ścieżkę Safari do
   aplikacji HTTPS. Zachowaj główne odnośniki Google Play dla Androida i kieruj
   Safari na iPhonie do wersji przeglądarkowej. Komputery pozostają środowiskiem testowym.
-- **Android:** **Pomoc → Wesprzyj Moją Bibliotekę** zawiera integrację Google Play dla
+- **Android:** **Pomoc → Wesprzyj ZmojejBiblioteki** zawiera integrację Google Play dla
   jednorazowego zakupu **Przyjaciel Biblioteki**. Ekran pokazuje grafikę
   dostarczoną przez właściciela aplikacji. Po potwierdzeniu zakupu ta sama
   odznaka pojawia się po lewej stronie tytułu **Pomoc**. Zakup jest dostępny
@@ -91,8 +91,8 @@ wstaw aktualną wartość z pliku konfiguracyjnego po weryfikacji profilu.
 
 ```html
 <section aria-labelledby="support-title">
-  <h2 id="support-title">☕ Wesprzyj rozwój Mojej Biblioteki</h2>
-  <p>Moja Biblioteka jest darmową aplikacją do katalogowania książek i zarządzania wypożyczeniami.</p>
+  <h2 id="support-title">☕ Wesprzyj rozwój ZmojejBiblioteki</h2>
+  <p>ZmojejBiblioteki to darmowa aplikacja do katalogowania książek i zarządzania wypożyczeniami.</p>
   <p>Jeśli aplikacja jest dla Ciebie przydatna, możesz dobrowolnie wesprzeć jej dalszy rozwój.</p>
   <p>Wsparcie jest całkowicie opcjonalne i nie wiąże się z żadnymi dodatkowymi korzyściami. Wszystkie funkcje aplikacji pozostają bezpłatne.</p>
   <p>❤️ Dziękuję za każde wsparcie!</p>

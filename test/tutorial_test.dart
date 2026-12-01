@@ -67,6 +67,16 @@ Future<void> lastPage(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('application title and first-launch branding', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const MyLibraryApp());
+    await tester.pumpAndSettle();
+    expect(tester.widget<MaterialApp>(find.byType(MaterialApp)).title,
+        'ZmojejBiblioteki');
+    expect(find.text('Witaj w ZmojejBiblioteki!'), findsOneWidget);
+    expect(find.text('Witaj w Mojej Bibliotece!'), findsNothing);
+  });
+
   testWidgets(
       'completion opens real library and support preserves books and search',
       (tester) async {
@@ -80,6 +90,7 @@ void main() {
           Scaffold(body: LibraryScreen(repository: repository)),
     )));
     await tester.pumpAndSettle();
+    expect(find.text('Witaj w ZmojejBiblioteki!'), findsOneWidget);
     expect(find.text('Twoje imię i nazwisko'), findsOneWidget);
     await tester.enterText(find.byType(TextFormField), '  Żaneta Łącka  ');
     await lastPage(tester);
@@ -90,9 +101,10 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Anna');
     await tester.tap(find.text('Pomoc'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Wesprzyj Moją Bibliotekę'));
+    expect(find.text('Wesprzyj Moją Bibliotekę'), findsNothing);
+    await tester.tap(find.text('Wesprzyj ZmojejBiblioteki'));
     await tester.pumpAndSettle();
-    expect(find.text('Wesprzyj rozwój Mojej Biblioteki'), findsOneWidget);
+    expect(find.text('Wesprzyj rozwój ZmojejBiblioteki'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await tester.binding.handlePopRoute();
@@ -116,7 +128,7 @@ void main() {
 
   test('seven slides in feature order with exact Polish copy and icons', () {
     expect(tutorialSlides.map((s) => s.title), [
-      'Witaj w Mojej Bibliotece!',
+      'Witaj w ZmojejBiblioteki!',
       'Dodawaj książki',
       'Zarządzaj wypożyczeniami',
       'Pokazuj kod QR',

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Moja Biblioteka",
-  "short_name": "Moja Biblioteka",
+  "name": "ZmojejBiblioteki",
+  "short_name": "ZmojejBiblioteki",
   "lang": "pl",
   "start_url": "./?app=1",
   "scope": "./",

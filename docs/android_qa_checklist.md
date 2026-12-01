@@ -91,7 +91,7 @@ for native compatibility, labeled separately from physical delivery tests.
 
 | ID | Procedure and expected result | Status |
 | --- | --- | --- |
-| A01 | Fresh install intended com.kamilloo.mylibrary identity; launcher label Moja Biblioteka, icon/adaptive masks, launch without demo data or unsolicited permission prompts | Pending |
+| A01 | Fresh install intended com.kamilloo.mylibrary identity; launcher label ZmojejBiblioteki, icon/adaptive masks, launch without demo data or unsolicited permission prompts | Pending |
 | A02 | Install compatible-signed update over v1 fixture without clearing data; compare all books, metadata, covers, borrowers, original/due dates and history; schema becomes 6 with every book assigned Bez gatunku and directory removed | Pending |
 | A03 | Repeat over v2–v5 including reminder opt-in/disabled rows/IDs, borrowed/transfer rows and v5 messages/contacts; schema becomes 6 with no duplicate indexes, records or notifications | Pending |
 | A04 | Restart, process death, background/foreground and reboot; saved collection immediately available; run integrity/FK checks on private copied DB | Pending |

@@ -13,6 +13,9 @@ tytułu **Pomoc**. Jej zakup nie zmienia funkcji aplikacji ani danych biblioteki
 
 ## Konfiguracja ręczna
 
+Zmiany nazwy i materiałów istniejącej karty aplikacji sprawdź na
+[liście kontrolnej rebrandingu](rebranding_task30.md#manual-google-play-update).
+
 1. Sprawdź, czy konto dewelopera ma aktywny profil płatności sprzedawcy.
    Uzupełnij wymagane dane podatkowe, bankowe i weryfikacyjne.
    [Konfiguracja Google Play](https://developer.android.com/google/play/billing/getting-ready).
@@ -24,7 +27,7 @@ tytułu **Pomoc**. Jej zakup nie zmienia funkcji aplikacji ani danych biblioteki
    Dokładna nazwa opcji wymaga potwierdzenia w Play Console.
    [Pola produktu i opcji zakupu](https://developers.google.com/android-publisher/api-ref/rest/v3/monetization.onetimeproducts).
 3. Sprawdź nazwę **Przyjaciel Biblioteki** i opis podany przez właściciela.
-   > Pamiątkowa odznaka wspierającego rozwój aplikacji Moja Biblioteka. Zakup jednorazowy, bez dodatkowych funkcji.
+   > Pamiątkowa odznaka wspierającego rozwój aplikacji ZmojejBiblioteki. Zakup jednorazowy, bez dodatkowych funkcji.
 4. Dodaj jedną standardową opcję zakupu typu **Buy** z bezterminową własnością,
    oznaczoną jako zgodna wstecznie. Wtyczka odczytuje standardową opcję
    przez `getOneTimePurchaseOfferDetails()`. Kod używa `buyNonConsumable`.
@@ -51,12 +54,13 @@ tytułu **Pomoc**. Jej zakup nie zmienia funkcji aplikacji ani danych biblioteki
 
 ## Zrzuty ekranu z testowego sklepu
 
-Zrzuty pochodzą z testu widżetów Flutter. Cena 2,49 € jest przykładową ceną
+Historyczne zrzuty pochodzą z testu widżetów Flutter wykonanego przed zmianą
+nazwy. Cena 2,49 € jest przykładową ceną
 z atrapy Play, która symuluje potwierdzenie zakupu.
 
 | Ekran | Przed zakupem | Po zakupie |
 | --- | --- | --- |
-| Wesprzyj Moją Bibliotekę | [Podgląd i zakup](screenshots/task36/support-before-purchase.png) | [Odznaka i podziękowanie](screenshots/task36/support-after-purchase.png) |
+| Ekran wsparcia | [Podgląd i zakup](screenshots/task36/support-before-purchase.png) | [Odznaka i podziękowanie](screenshots/task36/support-after-purchase.png) |
 | Pomoc | [Tytuł](screenshots/task36/help-before-purchase.png) | [Tytuł z odznaką](screenshots/task36/help-after-purchase.png) |
 
 ## Symulacja udanego zakupu
@@ -67,7 +71,7 @@ Uruchom aplikację na Androidzie:
 flutter run --debug --dart-define=PLAY_SUPPORTER_BILLING_TEST=true
 ```
 
-1. Otwórz **Pomoc → Wesprzyj Moją Bibliotekę**.
+1. Otwórz **Pomoc → Wesprzyj ZmojejBiblioteki**.
 2. W sekcji **Tryb deweloperski** włącz **Symuluj zakup odznaki**.
 3. Sprawdź oficjalną grafikę, podziękowanie i tekst **Symulacja zakupu — tylko do testów**.
 4. Wróć do **Pomoc** i sprawdź odznakę po lewej stronie tytułu.
@@ -95,7 +99,7 @@ flutter build apk --debug --dart-define=PLAY_SUPPORTER_LICENSE_TEST=true
 ```
 
 1. Otwórz **Pomoc**.
-2. Wybierz **Wesprzyj Moją Bibliotekę**.
+2. Wybierz **Wesprzyj ZmojejBiblioteki**.
 3. W sekcji **Tryb deweloperski** włącz **Testowanie zakupów Google Play**.
    Po ponownym uruchomieniu aplikacji przełącznik jest domyślnie wyłączony.
 4. Sprawdź, czy wczytały się produkt `library_supporter_badge` oraz lokalna

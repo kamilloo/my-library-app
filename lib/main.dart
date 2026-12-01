@@ -141,7 +141,7 @@ class MyLibraryApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Moja biblioteka',
+        title: 'ZmojejBiblioteki',
         locale: const Locale('pl'),
         supportedLocales: const [Locale('pl')],
         localizationsDelegates: const [

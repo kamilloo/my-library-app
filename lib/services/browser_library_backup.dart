@@ -12,7 +12,7 @@ class BrowserLibraryBackup {
 
   String get exportName {
     final date = DateTime.now().toUtc().toIso8601String().split('T').first;
-    return 'MojaBiblioteka-backup-$date.mlbak';
+    return 'ZmojejBiblioteki-backup-$date.mlbak';
   }
 
   Future<Uint8List> export() async {

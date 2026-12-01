@@ -30,7 +30,8 @@ class BackupArchiveTest {
                 writeBytes(bytes)
             }
         }
-        return temp.newFile().also { BackupArchive.pack(root, it, 8) }
+        return File(temp.newFolder(), "MojaBiblioteka-backup-2026-11-20.mlbak")
+            .also { BackupArchive.pack(root, it, 8) }
     }
 
     @Test fun portableInventoryAndHashes() {

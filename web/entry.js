@@ -53,7 +53,7 @@ if (openApp) {
     document.querySelector('#play-status').textContent = unavailable;
   } else {
     browser.hidden = true;
-    platform.textContent = 'Moja Biblioteka jest przeznaczona na telefony. Na iPhonie otwórz tę stronę w Safari.';
+    platform.textContent = 'ZmojejBiblioteki działa na telefonach. Na iPhonie otwórz tę stronę w Safari.';
   }
 
   fetch('play-config.json', { cache: 'no-cache' })
