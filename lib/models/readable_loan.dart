@@ -44,7 +44,8 @@ class ReadableLoan {
   final DateTime borrowedAt;
   final DateTime? returnDate;
   final String? isbn;
-  static const header = 'Moja Biblioteka — informacja o wypożyczeniu';
+  static const header = 'ZmojejBiblioteki — informacja o wypożyczeniu';
+  static const legacyHeader = 'Moja Biblioteka — informacja o wypożyczeniu';
   static const maxLength = 3000;
 
   static String field(String value, String label, int max) {
@@ -117,9 +118,9 @@ class ReadableLoan {
           'Wiadomość zawiera niedozwolone znaki sterujące.');
     }
     final lines = normalized.split('\n');
-    if (lines.first != header) {
+    if (lines.first != header && lines.first != legacyHeader) {
       throw const FormatException(
-          'Wklej wiadomość z obsługiwanym nagłówkiem Moja Biblioteka.');
+          'Wklej zaproszenie z nagłówkiem „$header” lub „$legacyHeader”.');
     }
     final values = <String, String>{};
     const labels = [

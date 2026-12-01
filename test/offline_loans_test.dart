@@ -196,6 +196,28 @@ void main() {
   });
   tearDown(() async => (await database.database).close());
 
+  test('legacy QR v1 imports and re-encodes with the same identity', () async {
+    const payload = '{"p":"moja-biblioteka","v":1,"t":"loan_invitation",'
+        '"id":"transfer-loan-1","loan":"loan-1","book":"owner-book",'
+        '"title":"Zażółć gęślą jaźń","author":"Łukasz Ćma",'
+        '"isbn":"9780306406157","owner":"Małgorzata",'
+        '"borrowed":"2026-01-02T00:00:00.000","due":"2027-01-01T00:00:00.000",'
+        '"issued":"2026-01-03T00:00:00.000Z","revision":1}';
+    final encoded = base64Url.encode(utf8.encode(payload)).replaceAll('=', '');
+    final legacy = 'moja-biblioteka:$encoded';
+    await repository.importLoan(LoanTransfer.decode(legacy));
+    final current = fixture(due: DateTime(2027));
+    expect(current.encode(), legacy);
+    await repository.importLoan(current);
+    final imported = (await repository.borrowedLoans()).single;
+    expect(imported.transferId, 'transfer-loan-1');
+    expect(imported.loanId, 'loan-1');
+    expect(imported.revision, 1);
+    expect(imported.owner, 'Małgorzata');
+    expect(imported.borrowedAt, DateTime(2026, 1, 2));
+    expect(imported.returnDate, DateTime(2027));
+  });
+
   test('duplicate imports preserve ownership and history; deletion is local',
       () async {
     final owned = await repository.addBook(

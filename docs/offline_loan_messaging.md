@@ -17,10 +17,10 @@ never saves. Manual entry uses the same fields and validation, works offline,
 and requires no owner account or app. Polish date pickers use DD.MM.RRRR;
 borrowing defaults to today and the due date may be absent.
 
-Supported invitation:
+New outgoing invitation:
 
 ```text
-Moja Biblioteka — informacja o wypożyczeniu
+ZmojejBiblioteki — informacja o wypożyczeniu
 
 Książka: Wiedźmin
 Autor: Andrzej Sapkowski
@@ -36,7 +36,8 @@ Unnamed loans use Nie podano. Edit or clear the shared name with Edytuj nazwę
 właściciela on the QR screen. Extension requests omit the owner label.
 Old QR invitations without an owner display **Właściciel: Nie podano**.
 
-The parser requires the exact Polish header and known labels, allows LF/CRLF
+The parser accepts either the exact header above or the exact legacy header
+`Moja Biblioteka — informacja o wypożyczeniu`. It requires known labels, allows LF/CRLF
 and blank lines, rejects duplicate/unknown fields, invalid calendar dates,
 dates outside 1900–2200, due dates before borrowing, control characters and invalid
 ISBN checksums. Input is limited to 3000 UTF-16 code units before parsing.
@@ -53,7 +54,7 @@ general conversation extractor. All parsed fields can be edited before confirmat
 The borrower selects **Poproś o przedłużenie** and a proposed date:
 
 ```text
-Moja Biblioteka — prośba o przedłużenie
+ZmojejBiblioteki — prośba o przedłużenie
 
 Książka: Wiedźmin
 Obecny termin zwrotu: 14.12.2026
@@ -64,9 +65,10 @@ Preparing this text does not change the saved date. Requests contain no protocol
 ID or encoded payload. The owner reads the human message and opens the relevant
 owned book. Existing **Przedłuż wypożyczenie** and message-screen
 **Zatwierdź przedłużenie** call the same extension transaction, preserving
-owner history, instance checks and reminder reconciliation. A readable approval
+owner history, instance checks and reminder reconciliation. A readable approval headed `ZmojejBiblioteki — zatwierdzenie przedłużenia`
 contains the title and **Nowy termin zwrotu**. **Odmów przedłużenia SMS**
-prepares a readable rejection with the unchanged term and does not mutate the loan.
+prepares `ZmojejBiblioteki — odmowa przedłużenia` with the unchanged term
+and does not mutate the loan.
 
 The borrower chooses **Zmień termin zwrotu**, selects the agreed date and
 confirms that this affects only the local device. There is no confirmation-paste
@@ -108,7 +110,8 @@ contacts are preserved. The prepared-message screen does not read or write them.
   and revision 0 as a nonprotocol sentinel; encoding them as QR throws.
   QR views retain their original protocol source when serialized.
 - Exact SMS reimports are blocked after CRLF normalization and outer trimming,
-  even if the first preview was corrected. Different messages and separate manual
+  even if the first preview was corrected. Changing only the recognized
+  header also counts as a duplicate. Saved message text is retained. Different messages and separate manual
   loans with the same ISBN are allowed. Identical real-world repeat messages
   cannot be distinguished: use manual entry for a separate legitimate loan.
   Deleting an entry also deletes its deduplication source.

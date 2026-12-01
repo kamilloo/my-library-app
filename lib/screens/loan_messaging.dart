@@ -145,7 +145,7 @@ class _LoanMessagingScreenState extends State<LoanMessagingScreen> {
       throw FormatException(validation);
     }
     await compose(withInstallationLink(
-        'Moja Biblioteka — prośba o przedłużenie\n\nKsiążka: ${loan.title}\n'
+        'ZmojejBiblioteki — prośba o przedłużenie\n\nKsiążka: ${loan.title}\n'
         'Obecny termin zwrotu: ${returnDateHistoryValue(loan.returnDate)}\n'
         'Proponowany termin zwrotu: ${formatReturnDate(date)}'));
   }
@@ -181,7 +181,7 @@ class _LoanMessagingScreenState extends State<LoanMessagingScreen> {
     loan = await widget.repository.loanInvitation(loan.bookId);
     if (!mounted) return;
     await compose(withInstallationLink(
-        'Moja Biblioteka — zatwierdzenie przedłużenia\n\n'
+        'ZmojejBiblioteki — zatwierdzenie przedłużenia\n\n'
         'Książka: ${loan.title}\nNowy termin zwrotu: ${formatReturnDate(date)}'));
   }
 
@@ -217,7 +217,7 @@ class _LoanMessagingScreenState extends State<LoanMessagingScreen> {
               onPressed: busy
                   ? null
                   : () => run(() => compose(withInstallationLink(
-                      'Moja Biblioteka — odmowa przedłużenia\n\nKsiążka: ${loan.title}\n'
+                      'ZmojejBiblioteki — odmowa przedłużenia\n\nKsiążka: ${loan.title}\n'
                       'Termin zwrotu pozostaje bez zmian: ${returnDateHistoryValue(loan.returnDate)}'))),
               child: const Text('Odmów przedłużenia SMS')),
         ] else ...[

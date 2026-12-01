@@ -236,7 +236,7 @@ void main() {
     expect(find.text('Przygotowana wiadomość'), findsOneWidget);
     final message =
         tester.widget<SelectableText>(find.byType(SelectableText)).data!;
-    expect(message, contains('Moja Biblioteka — prośba o przedłużenie'));
+    expect(message, contains('ZmojejBiblioteki — prośba o przedłużenie'));
     expect(message, contains('Proponowany termin zwrotu: 21.12.2026'));
     expect(message, isNot(contains('moja-biblioteka:')));
     expect(repo.changed, isNull);

@@ -174,7 +174,7 @@ class SupporterThankYou extends StatelessWidget {
                   style: theme.textTheme.titleLarge
                       ?.copyWith(color: theme.colorScheme.onPrimaryContainer)),
               const SizedBox(height: 8),
-              Text('Dziękuję za wsparcie rozwoju Mojej Biblioteki! ❤️',
+              Text('Dziękuję za wsparcie rozwoju ZmojejBiblioteki! ❤️',
                   textAlign: TextAlign.center,
                   style:
                       TextStyle(color: theme.colorScheme.onPrimaryContainer)),

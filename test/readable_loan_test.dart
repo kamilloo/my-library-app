@@ -9,6 +9,10 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const text =
     '${ReadableLoan.header}\n\nKsiążka: Wiedźmin\nAutor: Andrzej Sapkowski\nWłaściciel: Jan Kowalski';
+final legacyText = text.replaceFirst(
+  ReadableLoan.header,
+  'Moja Biblioteka — informacja o wypożyczeniu',
+);
 // URL fixture only: no assertion that a public listing exists.
 const link =
     'https://play.google.com/store/apps/details?id=com.kamilloo.mylibrary';
@@ -34,12 +38,14 @@ LoanTransfer invitation({int revision = 1}) => LoanTransfer(
 void main() {
   setUpAll(sqfliteFfiInit);
   test('Polish Unicode, optional fields, LF and CRLF', () {
-    for (final s in [text, text.replaceAll('\n', '\r\n')]) {
-      final loan = parse(s);
-      expect(loan.title, 'Wiedźmin');
-      expect(loan.owner, 'Jan Kowalski');
-      expect(loan.borrowedAt, today);
-      expect(loan.returnDate, isNull);
+    for (final message in [text, legacyText]) {
+      for (final s in [message, message.replaceAll('\n', '\r\n')]) {
+        final loan = parse(s);
+        expect(loan.title, 'Wiedźmin');
+        expect(loan.owner, 'Jan Kowalski');
+        expect(loan.borrowedAt, today);
+        expect(loan.returnDate, isNull);
+      }
     }
     final loan = parse(
         '$text\nData wypożyczenia: 14.11.2026\nTermin zwrotu: 14.12.2026\nISBN: 9780306406157');
@@ -49,6 +55,7 @@ void main() {
   });
   for (final s in [
     'Cześć! $text',
+    text.replaceFirst(ReadableLoan.header, 'ZmojejBiblioteki'),
     text.replaceFirst('Autor:', 'Nieznane:'),
     '$text\nAutor: Drugi',
     '$text\nTermin zwrotu: 31.02.2026',
@@ -70,6 +77,8 @@ void main() {
   test('configured sender link imports without recipient URL configuration',
       () {
     final message = readableInvitation(invitation(), url: link);
+    expect(
+        message, startsWith('ZmojejBiblioteki — informacja o wypożyczeniu\n'));
     expect(message, endsWith(link));
     for (final incoming in [message, message.replaceAll('\n', '\r\n')]) {
       final parsed = parse(incoming);
@@ -197,6 +206,20 @@ void main() {
         origin: 'sms', smsSource: '$text\nData wypożyczenia: 15.11.2026');
     await repo.saveLocalBorrowed(entry(), origin: 'manual');
     expect(await repo.borrowedLoans(), hasLength(3));
+  });
+  test('both SMS headers deduplicate without rewriting stored text', () async {
+    for (final (saved, repeated) in [(legacyText, text), (text, legacyText)]) {
+      await repo.saveLocalBorrowed(entry(title: 'Poprawiony tytuł'),
+          origin: 'sms', smsSource: saved);
+      await expectLater(
+          repo.saveLocalBorrowed(entry(), origin: 'sms', smsSource: repeated),
+          throwsFormatException);
+      final db = await database.database;
+      expect((await db.query('local_borrowed_entries')).single['sms_source'],
+          saved);
+      final loan = (await repo.borrowedLoans()).single;
+      await repo.deleteBorrowedLoan(loan.loanId, origin: 'sms');
+    }
   });
   test('local due change never rewrites QR payload revision or owner data',
       () async {

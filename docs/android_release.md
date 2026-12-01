@@ -23,7 +23,7 @@ Physical SMS application checks remain pending; host tests do not prove delivery
 
 ## Status and release gates
 
-This prepares **Moja Biblioteka** for Android release review; it does not authorize
+This prepares **ZmojejBiblioteki** for Android release review; it does not authorize
 publication. Physical-device install/upgrade/delivery QA is pending: no Android
 device was connected. See [the execution checklist](android_qa_checklist.md).
 Confirming the intended production signing identity and Play Console work require
@@ -38,7 +38,7 @@ signed APK/AAB, installed upgrade path and device QA have been verified.
 
 ## Voluntary support release check
 
-- Task 43 prepares **Pomoc → Wesprzyj Moją Bibliotekę** for real Play Billing
+- Task 43 prepares **Pomoc → Wesprzyj ZmojejBiblioteki** for real Play Billing
   in signed Android release builds. The localized product and ownership load
   automatically; no developer switch is displayed. The published version 17
   remains billing-disabled until replaced by a separately approved release.
@@ -58,9 +58,14 @@ signed APK/AAB, installed upgrade path and device QA have been verified.
 
 ## Identity, versions and toolchain
 
+Task 30 keeps the existing Play listing, package and signing identity. Code 18 is
+reported as the latest published version. Before a subsequent Play release, check
+all tracks and uploaded artifacts for an unused code greater than 18. See the
+[manual listing checklist](rebranding_task30.md#manual-google-play-update).
+
 | Setting | Current value |
 | --- | --- |
-| Display name | Moja Biblioteka |
+| Display name | ZmojejBiblioteki |
 | Application ID / namespace | com.kamilloo.mylibrary |
 | Launcher | .MainActivity, exported for launcher only |
 | Version name/code | 1.0.0 / 17 from pubspec.yaml (Task 29 source baseline) |
@@ -232,7 +237,7 @@ all native libraries support 16 KB pages. Test a 16 KB runtime.
 | ProfileInstallReceiver exported=true | AndroidX component protected by android.permission.DUMP; not an unprotected public receiver |
 | ML Kit/Google transport and AndroidX startup components | Packaged services/providers/receivers are non-exported (or disabled), except the permission-protected profile receiver |
 
-Advertisements are planned for Moja Biblioteka. A single standard **AD_ID**
+Advertisements are planned for ZmojejBiblioteki. A single standard **AD_ID**
 declaration is restored for intended advertising SDK use; this correction adds
 no advertising SDK, ID-reading code or ad placements. No contacts/location, exact-alarm or
 foreground-service feature is introduced. System Photo Picker (with supported fallback) is enabled

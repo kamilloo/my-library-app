@@ -18,6 +18,8 @@ claims, not proof of ownership or identity. Preview confirmation always precedes
 ## Wire format
 
 ASCII prefix `moja-biblioteka:` followed by unpadded Base64URL of a UTF-8 JSON object.
+ZmojejBiblioteki keeps this prefix and the payload marker `moja-biblioteka` so
+QR v1 invitations from both brands remain interoperable.
 Maximum complete code length: 2400 characters. No cover bytes, borrower name,
 paths, notification IDs, descriptions or library history are transmitted.
 

@@ -8,6 +8,9 @@ The file is unencrypted and can contain names, phone numbers and lending records
 
 ## File format
 
+New exports suggest `ZmojejBiblioteki-backup-YYYY-MM-DD.mlbak`. Backups saved
+under the previous `MojaBiblioteka-backup-` name are also accepted.
+
 V1 uses a standard ZIP with the `.mlbak` extension. The archive contains these case-sensitive paths and omits explicit directory entries.
 
 | Path | Contents |

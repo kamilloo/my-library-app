@@ -11,7 +11,7 @@
          merge by permission name into a single release-manifest entry. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
     <application
-        android:label="Moja Biblioteka"
+        android:label="ZmojejBiblioteki"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"

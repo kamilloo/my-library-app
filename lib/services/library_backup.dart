@@ -88,7 +88,7 @@ class LibraryBackup {
     final date = DateTime.now().toIso8601String().split('T').first;
     return await _channel.invokeMethod<bool>('export', {
           'path': work.path,
-          'name': 'MojaBiblioteka-backup-$date.mlbak',
+          'name': 'ZmojejBiblioteki-backup-$date.mlbak',
           'schema': LibraryDatabase.schemaVersion,
         }) ??
         false;
